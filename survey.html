@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Geomatics & AI Survey</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        width: 350px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        color: white;
+      }
+
+      h2 {
+        text-align: center;
+        color: #00ffff;
+      }
+
+      label {
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      select {
+        width: 100%;
+        padding: 8px;
+        margin: 8px 0 15px 0;
+        border: none;
+        border-radius: 5px;
+        outline: none;
+      }
+
+      input[type="radio"] {
+        margin-right: 5px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 10px;
+        background: #00ffff;
+        color: black;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: white;
+        transform: scale(1.05);
+      }
+
+      .message {
+        margin-top: 15px;
+        text-align: center;
+        color: #00ffcc;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Geomatics & AI Survey</h2>
+
+      <form id="surveyForm">
+        <label>Student Name:</label>
+        <input type="text" name="student_name" required />
+
+        <label>Academic Year:</label>
+        <select name="year" required>
+          <option value="">Select your year</option>
+          <option>First Year</option>
+          <option>Second Year</option>
+          <option>Third Year</option>
+          <option>Fourth Year</option>
+        </select>
+
+        <label>Department:</label><br />
+
+        <input type="radio" name="department" value="GIS" required /> GIS <br />
+        <input type="radio" name="department" value="Geomatics" /> Geomatics
+        <br />
+        <input type="radio" name="department" value="Geography" /> Geography
+        <br /><br />
+
+        <button type="submit" class="btn">Submit</button>
+
+        <div class="message" id="successMessage"></div>
+      </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("surveyForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          document.getElementById("successMessage").innerText =
+            "Your response has been successfully submitted!";
+
+          this.reset();
+        });
+    </script>
+  </body>
+</html>
